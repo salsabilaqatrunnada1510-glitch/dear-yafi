@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17191e">
+<title>A Little Letter For You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark: #17191e;
+  --gray: #292d35;
+  --silver: #c6cbd3;
+  --blue: #9cacc7;
+  --white: #f1f1f3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 20% 20%, #414b5c 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 80%, #41404f 0%, transparent 45%),
+    #17191e;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND PARTICLES */
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  background: #dce5f7;
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  box-shadow: 0 0 10px #b9c8e8;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(.5);
+    opacity: 0;
+  }
+  20% { opacity: .8; }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* GENERAL */
+
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  padding: 40px 28px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 24px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.3);
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.small-title {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.card h1 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.description {
+  font-size: 13px;
+  color: #b6bbc5;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid #626d80;
+  border-radius: 12px;
+  outline: none;
+  color: white;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 7px;
+}
+
+input:focus {
+  border-color: #c1cce0;
+  box-shadow: 0 0 15px rgba(160,180,220,.2);
+}
+
+.main-btn {
+  margin-top: 18px;
+  padding: 14px 30px;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#bfc8d8,#858fa3);
+  color: #1d222c;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 25px #aebbd555;
+}
+
+#error {
+  color: #ffaaaa;
+  font-size: 12px;
+  margin-top: 13px;
+  min-height: 16px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #aab1bf;
+  margin-top: 30px;
+  letter-spacing: 2px;
+}
+
+/* WELCOME */
+
+.heart {
+  display: inline-block;
+  color: #c5aebf;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope {
+  width: 230px;
+  height: 155px;
+  position: relative;
+  margin: 35px auto;
+  background: #b7bdc9;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 15px 45px #0008;
+  transition: .5s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope:hover {
+  transform: translateY(-8px);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg,#d5d8df,#909bad);
+  clip-path: polygon(0 0,100% 0,50% 65%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #9da7b8;
+  clip-path: polygon(0 100%,50% 48%,100% 100%);
+  z-index: 2;
+}
+
+.letter-preview {
+  position: absolute;
+  width: 85%;
+  height: 90%;
+  background: #f1f0ed;
+  color: #343943;
+  top: 5%;
+  left: 7.5%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 17px;
+  opacity: 0;
+  z-index: 3;
+  transition: transform .9s ease, opacity .5s ease;
+}
+
+.seal {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #626e83;
+  color: white;
+  display: grid;
+  place-items: center;
+  left: calc(50% - 17px);
+  top: 55%;
+  z-index: 4;
+  font-size: 16px;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .letter-preview {
+  transform: translateY(-100px);
+  opacity: 1;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.hint {
+  color: #c3c8d2;
+  font-size: 12px;
+  letter-spacing: 2px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+/* LETTER */
+
+#letterScreen {
+  align-items: flex-start;
+  padding: 65px 18px;
+}
+
+.letter {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 40px 30px;
+  background: linear-gradient(145deg,#e9e9e8,#d6d8dd);
+  color: #343943;
+  border-radius: 5px;
+  box-shadow: 0 20px 70px #0008;
+  text-align: left;
+  animation: letterIn 1.3s ease;
+}
+
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(70px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.letter-top {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.letter-top .small-title {
+  color: #68768d;
+}
+
+.letter-top h2 {
+  font-size: 32px;
+}
+
+.letter-top p {
+  font-size: 11px;
+  color: #777e8a;
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+#typedText {
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  min-height: 250px;
+}
+
+.signature {
+  margin-top: 35px;
+  text-align: right;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 22px;
+  opacity: 0;
+  transition: 1.5s;
+}
+
+.signature.show {
+  opacity: 1;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+  display: block;
+  margin: 35px auto 0;
+  padding: 13px 25px;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(135deg,#69788f,#414c60);
+  border: 1px solid #8795aa;
+  transition: .3s;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.back-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 20px #65758c66;
+}
+
+/* MUSIC */
+
+.song-label {
+  position: fixed;
+  right: 72px;
+  bottom: 27px;
+  z-index: 5;
+  max-width: min(55vw, 260px);
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 18px;
+  background: rgba(35,40,50,.88);
+  color: #e4e8ef;
+  font-size: 11px;
+  letter-spacing: .4px;
+  text-align: right;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 5;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  color: white;
+  background: #59677d;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.music-btn.playing {
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media(max-width:600px) {
+  .screen {
+    padding: 18px;
+  }
+
+  .card {
+    max-width: 100%;
+    padding: 32px 20px;
+    border-radius: 20px;
+  }
+
+  .card h1 {
+    font-size: 29px;
+  }
+
+  .envelope {
+    width: 205px;
+    height: 140px;
+  }
+
+  #letterScreen {
+    padding: 25px 12px 45px;
+  }
+
+  .letter {
+    padding: 27px 20px;
+    border-radius: 8px;
+  }
+
+  .letter-top h2 {
+    font-size: 27px;
+  }
+
+  .letter-top p {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  #typedText {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .signature {
+    font-size: 20px;
+  }
+
+  .music-btn {
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .main-btn {
+    padding: 13px 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- MUSIC -->
+<audio id="music" preload="none"></audio>
+<div id="songLabel" class="song-label hidden">Now Playing</div>
+
+<!-- PASSWORD SCREEN -->
+<section class="screen" id="passwordScreen">
+  <div class="card">
+    <div class="small-title">A PRIVATE LETTER</div>
+    <h1>For Someone Special</h1>
+
+    <p class="description">
+      There is something I want you to read.<br>
+      But first, you need a little key.
+    </p>
+
+    <input
+      type="password"
+      id="password"
+      placeholder="••••••"
+      maxlength="6"
+      inputmode="numeric"
+      autocomplete="off"
+    >
+
+    <button class="main-btn" onclick="checkPassword()">
+      Unlock ♡
+    </button>
+
+    <p id="error"></p>
+    <p class="footer">A LITTLE SECRET · 2026</p>
+  </div>
+</section>
+
+<!-- WELCOME SCREEN -->
+<section class="screen hidden" id="welcome">
+  <div class="card">
+    <div class="small-title">DECEMBER 11, 2026</div>
+
+    <h1>Hi, Malik <span class="heart">♡</span></h1>
+
+    <p class="description">
+      I made something for you.<br>
+      It may be simple, but every word<br>
+      comes from my heart.
+    </p>
+
+    <button class="main-btn" onclick="showEnvelope()">
+      Continue →
+    </button>
+  </div>
+</section>
+
+<!-- ENVELOPE SCREEN -->
+<section class="screen hidden" id="envelopeScreen">
+  <div class="card envelope-area">
+
+    <div class="small-title">ONE LAST THING</div>
+
+    <h1>A Letter For You</h1>
+
+    <p class="description">
+      Some words are better written<br>
+      than left unsaid.
+    </p>
+
+    <div
+      class="envelope"
+      id="envelope"
+      onclick="openLetter()"
+      role="button"
+      tabindex="0"
+      aria-label="Buka surat"
+    >
+      <div class="letter-preview">For Malik ♡</div>
+      <div class="seal">♥</div>
+    </div>
+
+    <p class="hint">TAP THE ENVELOPE TO OPEN</p>
+
+  </div>
+</section>
+
+<!-- LETTER SCREEN -->
+<section class="screen hidden" id="letterScreen">
+
+  <div class="letter">
+
+    <div class="letter-top">
+      <div class="small-title">A LETTER FROM MY HEART</div>
+      <h2>Dear, Malik.</h2>
+      <p>11 DECEMBER 2026 · A DAY TO REMEMBER</p>
+    </div>
+
+    <div id="typedText"></div>
+
+    <div class="signature" id="signature">
+      With love, Salsa ♡
+    </div>
+
+    <button
+      class="back-btn"
+      id="backBtn"
+      onclick="goBack()"
+    >
+      ↶ Kembali ke awal
+    </button>
+
+    <div class="footer" style="color:#7b8492">
+      SOME MEMORIES NEVER FADE.
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MUSIC CONTROL -->
+<button
+  class="music-btn hidden"
+  id="musicBtn"
+  onclick="toggleMusic()"
+  aria-label="Putar atau hentikan musik"
+>
+  ▶
+</button>
+
+<script>
+
+// PARTICLES
+const particleBox = document.getElementById("particles");
+
+for(let i = 0; i < 35; i++){
+  const p = document.createElement("div");
+
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "%";
+  p.style.animationDuration = (6 + Math.random() * 10) + "s";
+  p.style.animationDelay = (Math.random() * 10) + "s";
+  p.style.width = (2 + Math.random() * 3) + "px";
+  p.style.height = p.style.width;
+
+  particleBox.appendChild(p);
+}
+
+// PASSWORD
+function checkPassword(){
+
+  const pass = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if(pass === "101225"){
+
+    document.getElementById("passwordScreen").classList.add("hidden");
+    document.getElementById("welcome").classList.remove("hidden");
+
+  } else {
+
+    error.textContent = "Hmm, wrong password. Try again ♡";
+    document.getElementById("password").value = "";
+
+  }
+}
+
+// ENTER KEY PASSWORD
+document.getElementById("password").addEventListener("keydown", e => {
+  if(e.key === "Enter") checkPassword();
+});
+
+// NAVIGATION TO ENVELOPE
+function showEnvelope(){
+
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("envelopeScreen").classList.remove("hidden");
+
+}
+
+// OPEN LETTER
+let opened = false;
+let typingTimer = null;
+let index = 0;
+
+function openLetter(){
+
+  if(opened) return;
+
+  opened = true;
+
+  const envelope = document.getElementById("envelope");
+  const musicBtn = document.getElementById("musicBtn");
+  const songLabel = document.getElementById("songLabel");
+
+  envelope.classList.add("open");
+  music.volume = 0.45;
+
+  // Tampilkan kontrol musik dan mulai dari lagu pertama.
+  musicBtn.classList.remove("hidden");
+  songLabel.classList.remove("hidden");
+  playSong(0);
+
+  setTimeout(() => {
+
+    document.getElementById("envelopeScreen").classList.add("hidden");
+    document.getElementById("letterScreen").classList.remove("hidden");
+
+    typeWriter();
+
+  }, 1100);
+
+}
+
+// LETTER MESSAGE
+const message = `maaciii banyaa yaaa, udaa mau nyempetin waktu buat aku hari inii hihi.. maaciii juga karena di tengah kesibukanmu kamu masii inget aku dan masii mau ngajak aku abisin waktu bareng sebelum kamu berangkat magang lagiii.. jujur, aku sama sekali ngga nyangka kalo hari ini bakal jadi salah satu hari yang sespesial itu buat aku..
+
+aku senengggggg bangettttt bisa abisin waktu maa kamu lagii.. dari hal hal kecil yang kita lakuin, ngobrol sambil makan, nyobain makanan, nonton bareng, sampai duduk di tempat yang dulu sering kita datenginn. rasanya aneh sekaligus senengg karena semuanya kerasa familiar bangett, seolah olah kita lagi mengulangi hari hari yang dulu pernaa kita punyaa.. bahkan beberapa kali aku sampe lupa kalo sekarang keadaan kita udah ngga sama lagii
+
+maaff yaaa kalo tadi aku sempet nangiss hehe.. ada banya hal yang tiba tiba kepikiran, apalagi pas sadar kalo bentar lagi kamu harus balik magang dan kita harus balik terbiasa sama jarak. rasanya masih berat buat aku, tapi aku juga ngga mau jadiin kesedihanku sebagai alasan buat mengurangi kebahagiaan hari ini.
+
+maaaciii yaaa karena udaa mau dengerin semua cerita akuuu, bahkan cerita cerita random yang mungkin kadang ngga penting buat kamu, keluh kesahku, sampe semua overthinkingku yang kadang muter muter di situ ajaa hehe. aku senenggg karena hari ini aku bisa cerita banyaa hal ke kamu tanpa harus mikir terlalu banyaa, rasanya nyaman ajaa bisa ngobrol sama kamu lagi kek gituu, bisa ketawa, bercanda, dan jadi diri aku sendiri tanpa harus ngerasa canggung, walaupun awalnya agak canggungg sii wkwk
+
+teruss aku juga senenggg karena hari ini kita akhirnya bisa ngobrolin banyaa hal yang mungkin selama ini cuma kita simpen sendiri sendiri. jujur, ada dikitt rasa lega abis denger apa yang kamu rasain. ternyata bukan cuma aku yang masih inget sama hal hal tentang kita, bukan cuma aku yang kadang masih kebawa sama kenangan kenangan dulu. aku ngga tau harus bilang apa, tapi rasanya seneng ajaa bisa tau kalo ternyata semua yang pernaa kita jalanin juga masih punya arti buat kamu
+
+aku juga ngga mau egois sama keadaan sekarang. aku tau kita punya kesibukan masing masing, punya hal yang harus diselesaiin. aku ngga mau maksa kamu buat jadi kek dulu lagi atau berharap semuanya bisa langsung balik kek sebelumnya. aku cuma mau kita sama sama jalanin apa yang ada sekarang, tanpa harus pura-pura ngga pernaa punya cerita apa apa sebelumnya. walaupun emang rasanya masih nyesek jalaninnya hehe
+
+buat magangnya nanti, semangaaattt yaaa!! jangan lupa jaga kesehatan, jangan sering telat makan, istirahat yang cukup, dan jangan terlalu maksain diri kalo emang udaa capee. kalo pergi pergi juga hati hati yaaa, jangan ngebut kalo naik motor, hehe. aku tau kamu pasti punya banya hal yang harus diurus di sana, tapi jangan sampai lupa buat merhatiin diri kamu sendiri. aku mungkin ngga bisa ngingetin kamu secara langsung kek hari ini, tapi aku tetep berharap kamu selalu baik-baik aja di sana
+
+sekali lagi, maaciii banyaaaa karena hari ini udaa mau nyempetin waktu buat aku. makasih karena udah ngajak aku pergi, nemenin aku, dan bikin aku ngerasain hal hal sederhana yang ternyata bisa sebahagia itu. bahkan keknya nanti kalo aku inget inget lagi, aku bakal senengg karena pernaa punya kesempatan buat ngerasain hari seindah ini sama kamu lagiii
+
+aku ngga tau setelah ini bakal gimana, kita bakal sesering apa ngobrol, kapan bisa ketemu lagi, atau apa yang bakal terjadi ke depannya. aku juga ngga mau terlalu jauh nebak tentang hal yang bahkan belum kita tau jawabannya. tapi satu hal yang aku tau, sampe hari ini perasaan aku ke kamu masih sama. aku masih sayang sama kamu, dan aku ngga mau menyangkal itu cuma karena keadaan kita sekarang udaa beda. aku cuma berharap, kalo emang suatu hari nanti kita ditemuin lagi dalam keadaan yang lebii baik, kita masih punya kesempatan buat mengenal satu sama lain sekali lagi, dengan versi diri kita yang jauh lebih siap
+
+see youu next timee.. jaga diri baik baik di sana, jangan lupa istirahat, dan jangan terlalu keras sama diri sendiri. moga semua urusan magangnya dilancarin, moga kamu selalu ketemu hal hal baik, dan moga hari hari kamu di sana nyenenginn. aku mungkin ngga selalu bisa ada di samping kamu, tapi aku bakal selalu berharap yang terbaik buat kamu
+
+i love uuu, temann wkwk.. thank you for today`;
+
+// TYPEWRITER
+function typeWriter(){
+
+  const target = document.getElementById("typedText");
+  const signature = document.getElementById("signature");
+  const backBtn = document.getElementById("backBtn");
+
+  if(index < message.length){
+
+    target.textContent += message.charAt(index);
+
+    index++;
+
+    let delay = 27;
+
+    if([".",",","!","?"].includes(message.charAt(index - 1))){
+      delay = 180;
+    }
+
+    typingTimer = setTimeout(typeWriter, delay);
+
+  } else {
+
+    signature.classList.add("show");
+
+    setTimeout(() => {
+      backBtn.classList.add("show");
+    }, 1200);
+
+  }
+
+}
+
+// MUSIC PLAYLIST: ganti nama file jika nama musikmu berbeda.
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const songLabel = document.getElementById("songLabel");
+
+const playlist = [
+  { title: "Bergema Sampai Selamanya", src: "bergema.mp3" },
+  { title: "Monokrom", src: "monokrom.mp3" }
+];
+
+let currentSong = 0;
+
+function updateMusicButton(){
+  if(music.paused){
+    musicBtn.textContent = "▶";
+    musicBtn.classList.remove("playing");
+    musicBtn.setAttribute("aria-label", "Putar musik");
+  } else {
+    musicBtn.textContent = "Ⅱ";
+    musicBtn.classList.add("playing");
+    musicBtn.setAttribute("aria-label", "Pause musik");
+  }
+}
+
+async function playSong(songIndex){
+  currentSong = (songIndex + playlist.length) % playlist.length;
+
+  music.src = playlist[currentSong].src;
+  songLabel.textContent = "♫ " + playlist[currentSong].title;
+
+  try {
+    await music.play();
+  } catch(error) {
+    // Browser bisa menolak autoplay; tekan tombol musik untuk memulai.
+    console.log("Musik belum dapat diputar:", error);
+  }
+
+  updateMusicButton();
+}
+
+// Jika satu lagu selesai, putar lagu berikutnya.
+// Setelah lagu keempat, playlist otomatis kembali ke lagu pertama.
+music.addEventListener("ended", () => {
+  playSong(currentSong + 1);
+});
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+
+// Tombol ini berfungsi sebagai pause dan play/resume.
+async function toggleMusic(){
+  if(music.paused){
+    try {
+      await music.play();
+    } catch(error) {
+      console.log("Musik belum dapat diputar:", error);
+    }
+  } else {
+    music.pause();
+  }
+
+  updateMusicButton();
+}
+
+// BACK TO START
+function goBack(){
+
+  const music = document.getElementById("music");
+  const musicBtn = document.getElementById("musicBtn");
+
+  // Stop typing animation
+  clearTimeout(typingTimer);
+
+  // Stop music
+  music.pause();
+  music.currentTime = 0;
+
+  musicBtn.classList.remove("playing");
+  musicBtn.classList.add("hidden");
+  songLabel.classList.add("hidden");
+  currentSong = 0;
+  music.removeAttribute("src");
+  music.load();
+
+  // Hide all screens
+  document.getElementById("letterScreen").classList.add("hidden");
+  document.getElementById("envelopeScreen").classList.add("hidden");
+  document.getElementById("welcome").classList.add("hidden");
+
+  // Show password screen
+  document.getElementById("passwordScreen").classList.remove("hidden");
+
+  // Reset letter
+  document.getElementById("typedText").textContent = "";
+  document.getElementById("signature").classList.remove("show");
+  document.getElementById("backBtn").classList.remove("show");
+
+  // Reset password
+  document.getElementById("password").value = "";
+  document.getElementById("error").textContent = "";
+
+  // Reset envelope
+  document.getElementById("envelope").classList.remove("open");
+
+  // Reset animation state
+  index = 0;
+  opened = false;
+
+}
+
+</script>
+
+</body>
+</html>
